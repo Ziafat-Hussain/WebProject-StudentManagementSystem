@@ -49,7 +49,7 @@ if (isset($_POST['update'])) {
     <h2>Manage Semesters</h2>
 
     <!-- Back button -->
-    <button type="button" class="btn-back" onclick="history.back()" style="margin-bottom:12px;">← Back</button>
+    <a href="dashboard.php" class="btn btn-secondary btn-back" style="margin-bottom:12px;"><span class="icon">←</span> Back to Dashboard</a>
 
     <!-- ADD SEMESTER -->
     <div class="form-card" style="max-width:450px;">
@@ -59,7 +59,7 @@ if (isset($_POST['update'])) {
             <label>Semester Name</label>
             <input type="text" name="semester_name" placeholder="Example: Spring 2025">
 
-            <button type="submit" name="add">Add Semester</button>
+            <button type="submit" name="add" class="btn btn-primary">Add Semester</button>
         </form>
     </div>
 
@@ -84,10 +84,7 @@ if (isset($_POST['update'])) {
             <td><?= $row['id']; ?></td>
             <td><?= $row['semester_name']; ?></td>
             <td>
-                <button class="btn-edit"
-                        onclick="openEditForm('<?= $row['id']; ?>', '<?= $row['semester_name']; ?>')">
-                    Edit
-                </button>
+<button type="button" class="btn-edit" onclick="openEditForm(<?= $row['id']; ?>, <?= json_encode($row['semester_name']); ?>)">Edit</button>
 
                 <a class="btn-delete"
                    href="manage-semester.php?delete=<?= $row['id']; ?>"
@@ -114,7 +111,7 @@ if (isset($_POST['update'])) {
             <label>Semester Name</label>
             <input type="text" id="sem_name" name="semester_name">
 
-            <button type="submit" name="update">Update</button>
+            <button type="submit" name="update" class="btn btn-primary">Update</button>
             <button type="button" onclick="closeEditForm()" class="btn-delete" style="margin-top:10px;">Cancel</button>
         </form>
     </div>

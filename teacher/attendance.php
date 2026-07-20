@@ -9,7 +9,11 @@ if (!isset($_SESSION['role']) || $_SESSION['role'] != "teacher") {
     exit();
 }
 
-$teacher_id = $_SESSION['user_id'];   // FIXED
+$teacher_id = (int) ($_SESSION['user_id'] ?? $_SESSION['user']['id'] ?? 0);   // Robust session handling
+
+if ($teacher_id === 0) {
+    die('Teacher not identified. Please log in again.');
+}
     
 
 /*===========================
@@ -71,7 +75,7 @@ if (isset($_POST['update'])) {
     <h2>Manage Attendance</h2>
 
     <!-- Back button -->
-    <button type="button" class="btn-back" onclick="history.back()" style="margin-bottom:12px;">← Back to Dashboard</button>
+    <a href="dashboard.php" class="btn btn-secondary btn-back" style="margin-bottom:12px;"><span class="icon">←</span> Back to Dashboard</a>
 
     <!-- ADD ATTENDANCE FORM -->
     <div class="form-card" style="max-width:550px;">
@@ -114,7 +118,7 @@ if (isset($_POST['update'])) {
                 <option value="Absent">Absent</option>
             </select>
 
-            <button type="submit" name="add">Save Attendance</button>
+            <button type="submit" name="add" class="btn btn-primary">Save Attendance</button>
 
         </form>
     </div>
@@ -157,8 +161,8 @@ if (isset($_POST['update'])) {
             <td><?= $row['status']; ?></td>
 
             <td>
-                <button class="btn-edit"
-                    onclick="openEditForm('<?= $row['id']; ?>', '<?= $row['status']; ?>')">
+                <button type="button" class="btn-edit"
+                    onclick='openEditForm(<?= $row['id']; ?>, <?= json_encode($row['status']); ?>)'>
                     Edit
                 </button>
 
@@ -192,9 +196,9 @@ if (isset($_POST['update'])) {
                 <option value="Absent">Absent</option>
             </select>
 
-            <button type="submit" name="update">Update</button>
+            <button type="submit" name="update" class="btn btn-primary">Update</button>
 
-            <button type="button" class="btn-delete" style="margin-top:10px;"
+            <button type="button" class="btn btn-outline" style="margin-top:10px;"
                 onclick="closeEditForm()">
                 Cancel
             </button>

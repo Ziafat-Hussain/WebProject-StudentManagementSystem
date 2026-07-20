@@ -58,7 +58,7 @@ if($_SERVER['REQUEST_METHOD'] == "POST"){
                 <option value="admin" <?= $user['role']=="admin"?'selected':''; ?>>Admin</option>
             </select>
 
-            <button type="submit">Update User</button>
+            <button type="submit" class="btn btn-primary">Update User</button>
         </form>
 
     </div>

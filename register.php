@@ -68,7 +68,7 @@ if($_SERVER['REQUEST_METHOD'] == "POST"){
             <option value="teacher">Teacher</option>
         </select>
 
-        <button type="submit">Register</button>
+        <button type="submit" class="btn btn-primary">Register</button>
 
         <p class="bottom-text">Already have an account?
             <a href="login.php">Login here</a>

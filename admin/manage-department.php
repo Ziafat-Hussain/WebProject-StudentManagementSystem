@@ -51,7 +51,7 @@ if (isset($_POST['update'])) {
     <h2>Manage Departments</h2>
 
     <!-- Back button -->
-    <button type="button" class="btn-back" onclick="history.back()" style="margin-bottom:12px;">← Back</button>
+    <a href="dashboard.php" class="btn btn-secondary btn-back" style="margin-bottom:12px;"><span class="icon">←</span> Back to Dashboard</a>
 
     <!-- ADD Department Form -->
     <div class="form-card" style="max-width:450px;">
@@ -61,7 +61,7 @@ if (isset($_POST['update'])) {
             <label>Department Name</label>
             <input type="text" name="department_name" placeholder="Enter department name">
 
-            <button type="submit" name="add">Add Department</button>
+            <button type="submit" name="add" class="btn btn-primary">Add Department</button>
         </form>
     </div>
 
@@ -84,7 +84,7 @@ if (isset($_POST['update'])) {
             <td><?= $row['id']; ?></td>
             <td><?= $row['department_name']; ?></td>
             <td>
-                <button class="btn-edit" onclick="openEditForm('<?= $row['id']; ?>','<?= $row['department_name']; ?>')">Edit</button>
+                <button type="button" class="btn-edit" onclick="openEditForm(<?= $row['id']; ?>, <?= json_encode($row['department_name']); ?>)">Edit</button>
 
                 <a class="btn-delete" 
                    href="manage-department.php?delete=<?= $row['id']; ?>"
@@ -111,7 +111,7 @@ if (isset($_POST['update'])) {
             <label>Department Name</label>
             <input type="text" id="dept_name" name="department_name">
 
-            <button type="submit" name="update">Update</button>
+            <button type="submit" name="update" class="btn btn-primary">Update</button>
             <button type="button" onclick="closeEditForm()" class="btn-delete" style="margin-top:10px;">Cancel</button>
         </form>
     </div>

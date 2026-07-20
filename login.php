@@ -76,7 +76,18 @@ ob_end_flush();
         <label>Password</label>
         <input type="password" name="password" placeholder="Enter your password" required>
 
-        <button type="submit">Login</button>
+        <div class="field-row">
+            <button type="submit" class="btn btn-primary">Login</button>
+            <button type="button" class="btn btn-secondary" onclick="window.location.href='register.php'">Create Account</button>
+        </div>
+
+        <div class="mt-8 text-center">
+            <button type="button" class="btn btn-ghost btn-icon" onclick="alert('Social login not configured')">
+                <!-- Simple icon placeholder -->
+                <span style="display:inline-block;width:18px;height:18px;border-radius:4px;background:linear-gradient(90deg,#ea4335,#4285f4);color:white;font-weight:700;display:flex;align-items:center;justify-content:center;">G</span>
+                <span>Login with Google</span>
+            </button>
+        </div>
 
         <p class="bottom-text">
             Don't have an account? <a href="register.php">Register now</a>

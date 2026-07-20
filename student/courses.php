@@ -77,7 +77,7 @@ $result = mysqli_query($conn, $query);
     <h2>My Courses</h2>
 
     <!-- Back button -->
-    <button type="button" class="btn-back" onclick="history.back()" style="margin-bottom:12px;">← Back to Dashboard</button>
+    <a href="dashboard.php" class="btn btn-secondary btn-back" style="margin-bottom:12px;"><span class="icon">←</span> Back to Dashboard</a>
 
     <table class="data-table">
         <tr>
@@ -95,11 +95,11 @@ $result = mysqli_query($conn, $query);
                     <td><?= htmlspecialchars($course['teacher_name'] ?: "Not Assigned"); ?></td>
                     <td>
                         <?php if (in_array((int)$course['id'], $enrolled)): ?>
-                            <span class="btn-add" style="opacity:0.7; pointer-events:none;">Enrolled</span>
+                            <span class="btn btn-secondary btn-sm" style="opacity:0.7; pointer-events:none;">Enrolled</span>
                         <?php else: ?>
                             <form method="POST" style="display:inline;">
                                 <input type="hidden" name="course_id" value="<?= $course['id']; ?>">
-                                <button type="submit" class="btn-add">Enroll</button>
+                                <button type="submit" name="enroll" class="btn btn-primary btn-sm">Enroll</button>
                             </form>
                         <?php endif; ?>
                     </td>

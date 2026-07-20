@@ -2,7 +2,11 @@
 include("../auth-check.php");
 include("../db.php");
 
-$teacher_id = $_SESSION['user']['id'];
+$teacher_id = (int) ($_SESSION['user_id'] ?? $_SESSION['user']['id'] ?? 0);
+
+if ($teacher_id === 0) {
+    die('Teacher not identified. Please log in again.');
+}
 
 // Fetch courses assigned to this teacher
 $query = mysqli_query($conn, "

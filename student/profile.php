@@ -5,8 +5,11 @@ if (session_status() === PHP_SESSION_NONE) {
 include("../auth-check.php");
 include("../db.php");
 
-// get logged in user
-$user_id = $_SESSION['user_id'];
+// determine current user id
+$user_id = (int) ($_SESSION['user_id'] ?? $_SESSION['user']['id'] ?? 0);
+if ($user_id === 0) {
+    die('User not identified. Please log in again.');
+}
 
 // fetch user data
 $query = "SELECT * FROM users WHERE id = $user_id";
@@ -30,7 +33,7 @@ $user = mysqli_fetch_assoc($result);
     <h2> My Profile</h2>
 
     <!-- Back button -->
-    <button type="button" class="btn-back" onclick="history.back()" style="margin-bottom:12px;">← Back to Dashboard</button>
+    <a href="dashboard.php" class="btn btn-secondary btn-back" style="margin-bottom:12px;"><span class="icon">←</span> Back to Dashboard</a>
 
     <div class="profile-card">
 
@@ -41,10 +44,10 @@ $user = mysqli_fetch_assoc($result);
         <p><strong>Email:</strong> <?= $user['email']; ?></p>
         <p><strong>Role:</strong> <?= ucfirst($user['role']); ?></p>
 
-        <a href="edit-profile.php" class="btn-edit" 
-           style="display:inline-block; margin-top:15px;">
-           Edit Profile
-        </a>
+          <a href="edit-profile.php" class="btn btn-outline" 
+              style="display:inline-block; margin-top:15px;">
+              Edit Profile
+          </a>
     </div>
 
 </div>

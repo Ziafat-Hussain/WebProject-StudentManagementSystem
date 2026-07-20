@@ -62,7 +62,7 @@ $detail_q = mysqli_query($conn, $detail_sql);
     <h2>My Attendance</h2>
 
     <!-- Back button -->
-    <button type="button" class="btn-back" onclick="history.back()" style="margin-bottom:12px;">← Back to Dashboard</button>
+    <a href="dashboard.php" class="btn btn-secondary btn-back" style="margin-bottom:12px;"><span class="icon">←</span> Back to Dashboard</a>
 
     <!-- Summary per course -->
     <h3>Attendance Summary by Course</h3>

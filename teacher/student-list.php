@@ -9,7 +9,10 @@ if (!isset($_SESSION['role']) || $_SESSION['role'] != "teacher") {
     exit();
 }
 
-$teacher_id = $_SESSION['user_id'];
+$teacher_id = (int) ($_SESSION['user_id'] ?? $_SESSION['user']['id'] ?? 0);
+if ($teacher_id === 0) {
+    die('Teacher not identified. Please log in again.');
+}
 ?>
 
 <!DOCTYPE html>
@@ -38,11 +41,19 @@ $teacher_id = $_SESSION['user_id'];
            taught by the logged-in teacher
         */
         $query = mysqli_query($conn, "
-            SELECT DISTINCT u.id, u.username, u.email 
-            FROM attendance a
-            JOIN users u ON a.student_id = u.id
-            JOIN courses c ON a.course_id = c.id
-            WHERE c.teacher_id = $teacher_id
+            SELECT DISTINCT u.id, u.username, u.email
+            FROM users u
+            JOIN (
+                SELECT student_id
+                FROM attendance a
+                JOIN courses c ON a.course_id = c.id
+                WHERE c.teacher_id = $teacher_id
+                UNION
+                SELECT student_id
+                FROM student_courses sc
+                JOIN courses c ON sc.course_id = c.id
+                WHERE c.teacher_id = $teacher_id
+            ) AS enrolled_students ON u.id = enrolled_students.student_id
             ORDER BY u.username ASC
         ");
 
@@ -52,13 +63,20 @@ $teacher_id = $_SESSION['user_id'];
 
         while ($student = mysqli_fetch_assoc($query)):
 
-            // Fetch number of courses this student attends with this teacher
+            // Fetch number of courses this student is connected to for this teacher
             $courseCount = mysqli_query($conn, "
                 SELECT COUNT(DISTINCT course_id) AS total
-                FROM attendance a
-                JOIN courses c ON a.course_id = c.id
-                WHERE a.student_id = {$student['id']}
-                  AND c.teacher_id = $teacher_id
+                FROM (
+                    SELECT course_id
+                    FROM attendance a
+                    JOIN courses c ON a.course_id = c.id
+                    WHERE a.student_id = {$student['id']} AND c.teacher_id = $teacher_id
+                    UNION
+                    SELECT course_id
+                    FROM student_courses sc
+                    JOIN courses c ON sc.course_id = c.id
+                    WHERE sc.student_id = {$student['id']} AND c.teacher_id = $teacher_id
+                ) AS course_list
             ");
             $c = mysqli_fetch_assoc($courseCount);
         ?>
@@ -74,7 +92,7 @@ $teacher_id = $_SESSION['user_id'];
     </table>
 
     <br>
-    <a class="logout-btn" href="dashboard.php">Back</a>
+    <a class="btn btn-secondary btn-back" href="dashboard.php"><span class="icon">←</span> Back to Dashboard</a>
 
 </div>
 

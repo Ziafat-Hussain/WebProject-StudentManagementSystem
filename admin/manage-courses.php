@@ -56,7 +56,7 @@ if (isset($_POST['update'])) {
 
     <h2>Manage Courses</h2>
 
-    <button type="button" class="btn-back" onclick="history.back()" style="margin-bottom:10px;">← Back</button>
+    <a href="dashboard.php" class="btn btn-secondary btn-back" style="margin-bottom:10px;"><span class="icon">←</span> Back to Dashboard</a>
 
     <!-- ADD COURSE FORM -->
     <div class="form-card" style="max-width:500px;">
@@ -88,7 +88,7 @@ if (isset($_POST['update'])) {
                 ?>
             </select>
 
-            <button type="submit" name="add">Add Course</button>
+            <button type="submit" name="add" class="btn btn-primary">Add Course</button>
         </form>
     </div>
 
@@ -122,13 +122,8 @@ if (isset($_POST['update'])) {
             <td><?= $row['department_name']; ?></td>
             <td><?= $row['teacher']; ?></td>
             <td>
-                <button class="btn-edit"
-                        onclick="openEditForm(
-                            '<?= $row['id']; ?>',
-                            '<?= $row['course_name']; ?>',
-                            '<?= $row['department_id']; ?>',
-                            '<?= $row['teacher_id']; ?>'
-                        )">Edit</button>
+                <button type="button" class="btn-edit"
+                        onclick="openEditForm(<?= $row['id']; ?>, <?= json_encode($row['course_name']); ?>, <?= json_encode($row['department_id']); ?>, <?= json_encode($row['teacher_id']); ?>)">Edit</button>"
 
                 <a class="btn-delete"
                    href="manage-courses.php?delete=<?= $row['id']; ?>"
@@ -173,8 +168,8 @@ if (isset($_POST['update'])) {
                 ?>
             </select>
 
-            <button type="submit" name="update">Update</button>
-            <button type="button" onclick="closeEditForm()" class="btn-delete" style="margin-top:10px;">Cancel</button>
+            <button type="submit" name="update" class="btn btn-primary">Update</button>
+            <button type="button" onclick="closeEditForm()" class="btn btn-delete" style="margin-top:10px;">Cancel</button>
         </form>
     </div>
 </div>

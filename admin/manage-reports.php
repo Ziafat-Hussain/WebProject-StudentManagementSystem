@@ -28,7 +28,7 @@ $studentsList = mysqli_query($conn, "SELECT * FROM users WHERE role='student'");
     <h2>Reports Dashboard</h2>
 
     <!-- Back button -->
-    <button type="button" class="btn-back" onclick="history.back()" style="margin-bottom:12px;">← Back</button>
+    <a href="dashboard.php" class="btn btn-secondary btn-back" style="margin-bottom:12px;"><span class="icon">←</span> Back to Dashboard</a>
 
     <!-- SUMMARY CARDS (use classes that match your CSS) -->
     <div class="dashboard-links" style="display:flex; gap:20px; flex-wrap:wrap; justify-content:center;">
@@ -70,7 +70,7 @@ $studentsList = mysqli_query($conn, "SELECT * FROM users WHERE role='student'");
                 <option value="<?= $s['id']; ?>"><?= $s['username']; ?></option>
             <?php endwhile; ?>
         </select>
-        <button type="submit">View Attendance</button>
+        <button type="submit" class="btn btn-primary">View Attendance</button>
     </form>
 
     <?php
@@ -122,7 +122,7 @@ $studentsList = mysqli_query($conn, "SELECT * FROM users WHERE role='student'");
             <?php endwhile; ?>
         </select>
 
-        <button type="submit">View Grades</button>
+        <button type="submit" class="btn btn-primary">View Grades</button>
     </form>
 
     <?php

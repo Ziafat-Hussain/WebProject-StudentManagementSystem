@@ -62,10 +62,10 @@ if($_SERVER['REQUEST_METHOD'] == "POST"){
             <option value="admin">Admin</option>
         </select>
 
-        <button type="submit">Add User</button>
+        <button type="submit" class="btn btn-primary">Add User</button>
         
         <div style="margin-top:15px;">
-            <button type="button" class="btn-back" onclick="history.back()">← Back</button>
+            <a href="manage-users.php" class="btn btn-secondary btn-back"><span class="icon">←</span> Back to Users</a>
         </div>
     </form>
 </div>

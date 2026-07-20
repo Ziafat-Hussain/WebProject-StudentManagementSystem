@@ -22,7 +22,7 @@ $student_id = $_SESSION['user']['id'];
     <h2>My Grades</h2>
 
     <!-- Back button -->
-    <button type="button" class="btn-back" onclick="history.back()" style="margin-bottom:12px;">← Back to Dashboard</button>
+    <a href="dashboard.php" class="btn btn-secondary btn-back" style="margin-bottom:12px;"><span class="icon">←</span> Back to Dashboard</a>
 
     <table class="data-table">
         <tr>
